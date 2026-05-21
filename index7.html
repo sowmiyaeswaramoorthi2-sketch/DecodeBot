@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DecodeBot Neon AI</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    background: radial-gradient(circle at top,#050816,#000);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:10px;
+}
+
+.chat-container{
+    width:100%;
+    max-width:420px;
+    height:95vh;
+    display:flex;
+    flex-direction:column;
+    border-radius:18px;
+    overflow:hidden;
+    border:2px solid #00f5ff;
+    box-shadow:0 0 25px #00f5ff;
+    background:#0b1220;
+    font-family: 'Poppins', sans-serif;
+}
+
+.header{
+    padding:15px;
+    text-align:center;
+    font-size:20px;
+    font-weight:bold;
+    color:#00f5ff;
+    background:linear-gradient(90deg,#7c3aed,#0ea5e9);
+    text-shadow:0 0 10px #00f5ff;
+}
+
+.chat-box{
+    flex:1;
+    padding:15px;
+    overflow-y:auto;
+    color:white;
+}
+
+.message{
+    margin:8px 0;
+    padding:10px;
+    border-radius:10px;
+    max-width:85%;
+    word-wrap:break-word;
+}
+
+.user{
+    margin-left:auto;
+    background:linear-gradient(135deg,#00f5ff,#2563eb);
+    color:black;
+    box-shadow:0 0 10px #00f5ff;
+}
+
+.bot{
+    margin-right:auto;
+    background:#1f2937;
+    border:1px solid #7c3aed;
+}
+
+.input-area{
+    display:flex;
+    padding:10px;
+    background:#111827;
+}
+
+#userInput{
+    flex:1;
+    padding:12px;
+    border:none;
+    outline:none;
+    border-radius:10px;
+    background:#0f172a;
+    color:white;
+    border:1px solid #334155;
+}
+
+button{
+    margin-left:10px;
+    padding:12px 18px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(135deg,#00f5ff,#7c3aed);
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="chat-container">
+
+    <div class="header">🤖 DECODEBOT NEON AI</div>
+
+    <div class="chat-box" id="chatBox">
+        <div class="message bot">Welcome 😄 Type 'help'</div>
+    </div>
+
+    <div class="input-area">
+        <input type="text" id="userInput" placeholder="Enter command...">
+        <button onclick="sendMessage()">SEND</button>
+    </div>
+
+</div>
+
+<script>
+
+/* =========================
+   FULL PYTHON CONVERSION
+   ========================= */
+
+let chatBox = document.getElementById("chatBox");
+
+let stored_name = "";
+let notes = [];
+let last_suggestion = "";
+
+let commands = [
+"hi","hello","hey","how are you","my name","who am i",
+"motivate me","tell me a joke","time","date","day","ai","python",
+"study","study tracker","who are you","favourite color","weather",
+"thanks","age","password","vote","grade",
+"add","subtract","multiply","divide","rps game","guess game",
+"add note","show notes","help","bye"
+];
+
+function bot_print(msg){
+    let div = document.createElement("div");
+    div.classList.add("message","bot");
+    div.innerText = msg;
+    chatBox.appendChild(div);
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function addMessage(msg,type){
+    let div=document.createElement("div");
+    div.classList.add("message",type);
+    div.innerText=msg;
+    chatBox.appendChild(div);
+    chatBox.scrollTop=chatBox.scrollHeight;
+}
+
+function sendMessage(){
+
+    let input=document.getElementById("userInput");
+    let user=input.value.trim().toLowerCase();
+
+    if(user==="") return;
+
+    addMessage(user,"user");
+    input.value="";
+
+    // YES / NO suggestion
+    if(user==="yes" && last_suggestion!==""){
+        user=last_suggestion;
+    }
+    else if(user==="no"){
+        bot_print("Okay 🙂");
+        last_suggestion="";
+        return;
+    }
+
+    // GREETINGS
+    if(["hi","hello","hey"].includes(user)){
+        bot_print(["Hello 😄","Hey 😄"][Math.floor(Math.random()*2)]);
+    }
+
+    else if(user==="how are you"){
+        bot_print("I'm fine 😄");
+    }
+
+    else if(user==="my name"){
+        stored_name = prompt("Enter your name:");
+        bot_print("Nice to meet you " + stored_name);
+    }
+
+    else if(user==="who am i"){
+        bot_print(stored_name ? "You are " + stored_name : "Unknown");
+    }
+
+    else if(user==="motivate me"){
+        bot_print("Believe in yourself 🚀");
+    }
+
+    else if(user==="tell me a joke"){
+        bot_print("Why developers love dark mode? because light attracts bugs😂");
+    }
+
+    else if(user==="time"){
+        bot_print(new Date().toLocaleTimeString());
+    }
+
+    else if(user==="date"){
+        bot_print(new Date().toLocaleDateString());
+    }
+
+    else if(user==="day"){
+        bot_print(new Date().toLocaleDateString('en-US',{weekday:'long'}));
+    }
+
+    else if(user==="ai"){
+        bot_print("AI is future. I person who knows AI will replace you so learn AI 🤖");
+    }
+
+    else if(user==="python"){
+        bot_print("Python is powerful 🐍 and beginner friendly programming language");
+    }
+
+    else if(user==="study"){
+        bot_print("Keep studying consistently 📚");
+    }
+    else if(
+                user === "study tracker"
+            ){
+
+                let hours =
+                parseFloat(
+                    prompt("Enter study hours:")
+                );
+
+                if(hours >= 5){
+
+                    addMessage(
+                        "Excellent consistency 🔥",
+                        "bot"
+                    );
+                }
+
+                else if(hours >= 2){
+
+                    addMessage(
+                        "Good job 👍",
+                        "bot"
+                    );
+                }
+
+                else{
+
+                    addMessage(
+                        "Try to study more 💪",
+                        "bot"
+                        );
+                }
+            }
+
+    else if(user==="who are you"){
+        bot_print("I am DecodeBot 🤖");
+    }
+
+    else if(user==="favourite color"){
+        bot_print("Blue 💙");
+    }
+
+    else if(user==="weather"){
+        bot_print("I cannot check weather 🌤️");
+    }
+
+    else if(user==="thanks"){
+        bot_print("You're welcome 😄");
+    }
+
+    else if(user==="age"){
+        bot_print("I am recently created using python ⏳");
+    }
+
+    // NOTES
+    else if(user==="add note"){
+        let note=prompt("Enter note:");
+        notes.push(note);
+        bot_print("Saved 📝");
+    }
+
+    else if(user==="show notes"){
+        bot_print(notes.length?notes.join("\n"):"No notes");
+    }
+
+    // PASSWORD
+    else if(user==="password"){
+        let pass=prompt("Enter password:");
+        bot_print(pass.length<8?"Weak ❌":"Strong 🔐");
+    }
+
+    // EVEN ODD
+    else if(user==="ever or odd"){
+        let num=prompt("Enter number:");
+        bot_print(num%2===0?"Even":"Odd");
+    }
+
+    // VOTE
+    else if(user==="vote"){
+        let age=prompt("Enter age:");
+        bot_print(age>=18?"Eligible":"Not eligible");
+    }
+
+    // GRADE
+    else if(user==="grade"){
+        let marks=prompt("Enter marks:");
+        if(marks>=90) bot_print("A");
+        else if(marks>=70) bot_print("B");
+        else if(marks>=45) bot_print("C");
+        else bot_print("Fail");
+    }
+
+    // ADD
+    else if(user==="add"){
+        let nums=prompt("Enter numbers:");
+        bot_print(nums.split(" ").reduce((a,b)=>a+Number(b),0));
+    }
+
+    // SUBTRACT
+    else if(user==="subtract"){
+        let a=prompt("Enter numbers:").split(" ");
+        let res=Number(a[0]);
+        for(let i=1;i<a.length;i++) res-=Number(a[i]);
+        bot_print(res);
+    }
+
+    // MULTIPLY
+    else if(user==="multiply"){
+        let nums=prompt("Enter numbers:");
+        bot_print(nums.split(" ").reduce((a,b)=>a*Number(b),1));
+    }
+
+    // DIVIDE
+    else if(user==="divide"){
+        let a=prompt("Enter numbers:").split(" ");
+        let res=Number(a[0]);
+        for(let i=1;i<a.length;i++) res/=Number(a[i]);
+        bot_print(res);
+    }
+
+    // 🕹️ RPS GAME (FULL PYTHON STYLE)
+    else if(user==="rps game"){
+
+        while(true){
+
+            let options=["rock","paper","scissors"];
+            let bot_choice=options[Math.floor(Math.random()*3)];
+            let user_choice=prompt("rock/paper/scissors:").toLowerCase();
+
+            if(!options.includes(user_choice)){
+                bot_print("Invalid ❌");
+            }
+            else{
+                bot_print("Bot: "+bot_choice);
+
+                if(user_choice===bot_choice){
+                    bot_print("Tie 😁");
+                }
+                else if(
+                    (user_choice==="rock"&&bot_choice==="scissors")||
+                    (user_choice==="scissors"&&bot_choice==="paper")||
+                    (user_choice==="paper"&&bot_choice==="rock")
+                ){
+                    bot_print("You win 🥳");
+                }
+                else{
+                    bot_print("I win 😎");
+                }
+            }
+
+            let again=prompt("Play again? yes/no").toLowerCase();
+            if(again!=="yes"){
+                bot_print("Exit RPS 👋");
+                break;
+            }
+        }
+    }
+
+    // 🎯 GUESS GAME (FULL PYTHON STYLE)
+    else if(user==="guess game"){
+
+        while(true){
+
+            let secret=Math.floor(Math.random()*100)+1;
+            let guess=Number(prompt("Guess 1-100:"));
+
+            if(guess===secret){
+                bot_print("Correct 🎉");
+            }
+            else{
+                bot_print("Wrong ❌ answer was "+secret);
+            }
+
+            let again=prompt("Play again? yes/no").toLowerCase();
+            if(again!=="yes"){
+                bot_print("Exit Guess 👋");
+                break;
+            }
+        }
+    }
+
+    // HELP
+    else if(user==="help"){
+        bot_print(commands.join(", "));
+    }
+
+    // BYE
+    else if(user==="bye"){
+        bot_print("Goodbye 👋");
+    }
+
+    // SUGGESTION
+    else{
+        let suggestion="";
+        for(let c of commands){
+            if(c.includes(user)||user.includes(c)){
+                suggestion=c;
+                break;
+            }
+        }
+
+        if(suggestion){
+            last_suggestion=suggestion;
+            bot_print("Did you mean '"+suggestion+"' ? (yes/no)");
+        }
+        else{
+            bot_print("Sorry 😅");
+        }
+    }
+}
+
+// ENTER KEY
+document.getElementById("userInput")
+.addEventListener("keypress",e=>{
+    if(e.key==="Enter") sendMessage();
+});
+
+</script>
+
+</body>
+</html>
