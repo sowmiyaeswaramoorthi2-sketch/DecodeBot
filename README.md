@@ -42,13 +42,6 @@ Through this project, I learned:
 - Event handling
 - GitHub project hosting
 
-## 📸 Project Screenshot
-
-Add your project screenshot here.
-![DecodeBot Screenshot]
-(Task 1 Sowmiya E.png)
-
-
 ## 🔮 Future Improvements
 
 - AI-powered responses
